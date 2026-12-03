@@ -1,0 +1,2 @@
+const test=require('node:test');const assert=require('node:assert/strict');const cases=require('../cases.js');
+test('cases have unique identifiers and valid answer indices',()=>{assert.equal(new Set(cases.map(c=>c.id)).size,cases.length);for(const c of cases){assert.ok(c.title&&c.stem&&c.explanation);assert.equal(c.options.length,4);assert.ok(Number.isInteger(c.answer)&&c.answer>=0&&c.answer<c.options.length);assert.equal(new Set(c.options).size,4)}});
